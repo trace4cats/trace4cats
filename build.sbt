@@ -40,6 +40,7 @@ lazy val root = (project in file("."))
     `core-tests`,
     `context-utils`,
     `context-utils-laws`,
+    `context-utils-mtl`,
     fs2,
     iolocal,
     kernel,
@@ -117,6 +118,16 @@ lazy val `context-utils-laws` =
       libraryDependencies ++= Dependencies.test.map(_ % Test)
     )
     .dependsOn(`context-utils`)
+
+lazy val `context-utils-mtl` =
+  (project in file("modules/context-utils-mtl"))
+    .settings(publishSettings)
+    .settings(
+      name := "trace4cats-context-utils-mtl",
+      libraryDependencies ++= Seq(Dependencies.catsMtl),
+      libraryDependencies ++= (Dependencies.catsMtlLaws +: Dependencies.test).map(_ % Test)
+    )
+    .dependsOn(`context-utils`, `context-utils-laws` % "test->compile,test")
 
 lazy val meta =
   (project in file("modules/meta"))
