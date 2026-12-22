@@ -5,6 +5,7 @@ object Dependencies {
     val caseInsensitive = "1.5.0"
     val cats = "2.13.0"
     val catsEffect = "3.7.1"
+    val catsMtl = "1.7.0"
     val collectionCompat = "2.14.0"
 
     val commonsCodec = "1.16.1"
@@ -30,6 +31,7 @@ object Dependencies {
 
   lazy val caseInsensitive = "org.typelevel"           %% "case-insensitive"        % Versions.caseInsensitive
   lazy val cats = "org.typelevel"                      %% "cats-core"               % Versions.cats
+  lazy val catsMtl = "org.typelevel"                   %% "cats-mtl"                % Versions.catsMtl
   lazy val catsEffectStd = "org.typelevel"             %% "cats-effect-std"         % Versions.catsEffect
   lazy val catsEffect = "org.typelevel"                %% "cats-effect"             % Versions.catsEffect
   lazy val commonsCodec = "commons-codec"               % "commons-codec"           % Versions.commonsCodec
@@ -42,6 +44,7 @@ object Dependencies {
   lazy val slf4jNop = "org.slf4j"                       % "slf4j-nop"               % Versions.slf4j
 
   lazy val catsLaws = "org.typelevel"             %% "cats-laws"              % Versions.cats
+  lazy val catsMtlLaws = "org.typelevel"          %% "cats-mtl-laws"          % Versions.catsMtl
   lazy val catsEffectLaws = "org.typelevel"       %% "cats-effect-laws"       % Versions.catsEffect
   lazy val catsEffectTestkit = "org.typelevel"    %% "cats-effect-testkit"    % Versions.catsEffect
   lazy val catsTestkitScalatest = "org.typelevel" %% "cats-testkit-scalatest" % Versions.catsTestkitScalatest
