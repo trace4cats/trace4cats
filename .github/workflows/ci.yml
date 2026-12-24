@@ -34,7 +34,7 @@ jobs:
 
       - name: Setup Java (temurin@17)
         if: matrix.java == 'temurin@17'
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
@@ -42,7 +42,7 @@ jobs:
 
       - name: Setup Java (temurin@8)
         if: matrix.java == 'temurin@8'
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 8
@@ -61,13 +61,14 @@ jobs:
         run: sbt '++ ${{ matrix.scala }}; test'
 
       - name: Compress target directories
-        run: tar cf targets.tar modules/core-tests/target modules/kernel/target modules/fs2/target target modules/context-utils-laws/target modules/meta/target modules/kernel-tests/target modules/context-utils/target modules/iolocal/target modules/tail-sampling/target modules/core/target modules/context-utils-mtl/target modules/testkit/target project/target
+        run: tar chf targets.tar modules/core-tests/target modules/kernel/target modules/fs2/target target modules/context-utils-laws/target modules/meta/target modules/kernel-tests/target modules/context-utils/target modules/iolocal/target modules/tail-sampling/target modules/core/target modules/context-utils-mtl/target modules/testkit/target project/target
 
       - name: Upload target directories
         uses: actions/upload-artifact@v7
         with:
           name: target-${{ matrix.os }}-${{ matrix.scala }}-${{ matrix.java }}
           path: targets.tar
+          retention-days: 1
 
   publish:
     name: Publish Artifacts
@@ -87,7 +88,7 @@ jobs:
 
       - name: Setup Java (temurin@17)
         if: matrix.java == 'temurin@17'
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
@@ -95,7 +96,7 @@ jobs:
 
       - name: Setup Java (temurin@8)
         if: matrix.java == 'temurin@8'
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 8
