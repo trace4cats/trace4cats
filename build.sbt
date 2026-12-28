@@ -42,6 +42,7 @@ lazy val root = (project in file("."))
     `context-utils`,
     `context-utils-laws`,
     `context-utils-mtl`,
+    circe,
     fs2,
     iolocal,
     kernel,
@@ -129,6 +130,16 @@ lazy val `context-utils-mtl` =
       libraryDependencies ++= (Dependencies.catsMtlLaws +: Dependencies.test).map(_ % Test)
     )
     .dependsOn(`context-utils`, `context-utils-laws` % "test->compile,test")
+
+lazy val circe =
+  (project in file("modules/circe"))
+    .settings(publishSettings)
+    .settings(
+      name := "trace4cats-circe",
+      libraryDependencies ++= Seq(Dependencies.circe),
+      libraryDependencies ++= Dependencies.test.map(_ % Test)
+    )
+    .dependsOn(core, testkit % Test)
 
 lazy val meta =
   (project in file("modules/meta"))
