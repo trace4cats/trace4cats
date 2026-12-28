@@ -52,6 +52,26 @@ object SpanSampler {
         }
     }
 
+  /** Uses `boundary` for the spans where a request or a message enters the service (`SpanKind.Server` and
+    * `SpanKind.Consumer`) and `internal` for every other span.
+    *
+    * Combined with a `boundary` sampler that ignores the parent's decision (`rootSpansOnly = false`), each service
+    * makes its own sample decision when a request or message reaches it, while the spans it creates inside follow that
+    * decision.
+    */
+  def serviceBoundary[F[_]](boundary: SpanSampler[F], internal: SpanSampler[F]): SpanSampler[F] =
+    new SpanSampler[F] {
+      override def shouldSample(
+        parentContext: Option[SpanContext],
+        traceId: TraceId,
+        spanName: String,
+        spanKind: SpanKind
+      ): F[SampleDecision] = spanKind match {
+        case SpanKind.Server | SpanKind.Consumer => boundary.shouldSample(parentContext, traceId, spanName, spanKind)
+        case _ => internal.shouldSample(parentContext, traceId, spanName, spanKind)
+      }
+    }
+
   private[trace4cats] def decideProbabilistic(
     probability: Double,
     rootSpansOnly: Boolean

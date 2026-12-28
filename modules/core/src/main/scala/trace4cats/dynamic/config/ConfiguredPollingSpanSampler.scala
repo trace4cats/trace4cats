@@ -9,7 +9,7 @@ import scala.concurrent.duration.FiniteDuration
 
 object ConfiguredPollingSpanSampler {
   def apply[F[_]: Temporal](config: F[SamplerConfig], updateInterval: FiniteDuration): Resource[F, SpanSampler[F]] =
-    PollingSpanSampler(config, updateInterval)(makeSampler[F])
+    PollingSpanSampler(config, updateInterval)(_.toSpanSampler[F])
       .map(underlying =>
         new SpanSampler[F] {
           override def shouldSample(
