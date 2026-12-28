@@ -90,4 +90,18 @@ class SpanSamplerSpec extends AnyFlatSpec with Matchers with ScalaCheckDrivenPro
 
       SpanSampler.probabilistic[Id](0.5).shouldSample(None, updatedId, name, kind) should be(SampleDecision.Drop)
   }
+
+  behavior.of("SpanSampler.serviceBoundary")
+
+  it should "use the boundary sampler for server and consumer spans, and the internal sampler for the rest" in forAll {
+    (traceId: TraceId, name: String, kind: SpanKind) =>
+      val expected = kind match {
+        case SpanKind.Server | SpanKind.Consumer => SampleDecision.Drop
+        case _ => SampleDecision.Include
+      }
+
+      SpanSampler
+        .serviceBoundary[Id](SpanSampler.never[Id], SpanSampler.always[Id])
+        .shouldSample(None, traceId, name, kind) should be(expected)
+  }
 }
