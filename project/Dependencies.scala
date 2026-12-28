@@ -6,6 +6,7 @@ object Dependencies {
     val cats = "2.13.0"
     val catsEffect = "3.7.1"
     val catsMtl = "1.7.0"
+    val circe = "0.14.17"
     val collectionCompat = "2.14.0"
 
     val commonsCodec = "1.16.1"
@@ -34,6 +35,7 @@ object Dependencies {
   lazy val catsMtl = "org.typelevel"                   %% "cats-mtl"                % Versions.catsMtl
   lazy val catsEffectStd = "org.typelevel"             %% "cats-effect-std"         % Versions.catsEffect
   lazy val catsEffect = "org.typelevel"                %% "cats-effect"             % Versions.catsEffect
+  lazy val circe = "io.circe"                          %% "circe-core"              % Versions.circe
   lazy val commonsCodec = "commons-codec"               % "commons-codec"           % Versions.commonsCodec
   lazy val collectionCompat = "org.scala-lang.modules" %% "scala-collection-compat" % Versions.collectionCompat
   lazy val fs2 = "co.fs2"                              %% "fs2-core"                % Versions.fs2
