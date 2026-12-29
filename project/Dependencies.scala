@@ -4,7 +4,7 @@ object Dependencies {
   object Versions {
     val caseInsensitive = "1.5.0"
     val cats = "2.13.0"
-    val catsEffect = "3.7.1"
+    val catsEffect = "3.7.2"
     val catsMtl = "1.7.0"
     val circe = "0.14.17"
     val collectionCompat = "2.14.0"
